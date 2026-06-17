@@ -1,0 +1,17 @@
+node_modules/
+dist/
+release/
+.npm-cache/
+.electron-cache/
+.electron-builder-cache/
+.ms-playwright/
+.vite-dev*.log
+*.log
+*.local
+.env
+.env.*
+AI-Agent-Vault/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db

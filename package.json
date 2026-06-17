@@ -1,0 +1,63 @@
+{
+  "name": "desktop-ai-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Windows 11 always-on-top AI agent with OpenRouter free models, Tavily search, and an Obsidian-compatible vault.",
+  "type": "module",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:electron": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "build": "tsc -p tsconfig.json --noEmit && vite build --config vite.main.config.ts && vite build --config vite.preload.config.ts && vite build",
+    "start": "electron .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dist": "npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "chokidar": "^4.0.3",
+    "csv-parse": "^5.6.0",
+    "electron-store": "^10.0.1",
+    "fast-xml-parser": "^5.8.0",
+    "jszip": "^3.10.1",
+    "mammoth": "^1.9.1",
+    "mime-types": "^2.1.35",
+    "pdf-parse": "^1.1.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sql.js-fts5": "^1.4.0",
+    "tesseract.js": "^6.0.1"
+  },
+  "devDependencies": {
+    "@types/mime-types": "^2.1.4",
+    "@types/node": "^22.15.29",
+    "@types/pdf-parse": "^1.1.4",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^4.5.1",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4",
+    "wait-on": "^8.0.3"
+  },
+  "build": {
+    "appId": "local.desktop-ai-agent",
+    "productName": "Desktop AI Agent",
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
